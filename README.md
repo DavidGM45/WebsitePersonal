@@ -1,20 +1,30 @@
-# David García — Website personal v0.1
+# WebsitePersonal — David García Mares
 
-Sitio estático en español. Sin frameworks, dependencias, backend ni servicios externos para funcionar.
+Sitio personal estático en HTML, CSS y JavaScript puro. Sin instalación, backend ni dependencias.
 
 ## Ejecutar
+Abre index.html o links.html directamente. También puedes usar python -m http.server 8000 desde la raíz.
 
-Abre `index.html` en el navegador. Opcionalmente, desde esta carpeta usa `python -m http.server 8000` y visita `http://localhost:8000`.
+## Diseño v0.2
+Identidad propia inspirada en una estética navy/menta: #10192e, #17243d, #88e1d2, #a6c5ff y #c2b7fa. Modo claro y oscuro, navegación de sección activa, menú móvil, página de enlaces y proyectos. El sitio y sus rutas son relativos para funcionar en GitHub Pages.
 
-## Personalizar
+## Contenido y privacidad
+Experiencia, estudios y certificaciones se resumen a partir del CV entregado. GitHub y LinkedIn se toman de sus hipervínculos. No se incluye el PDF original, teléfono, correo personal, información financiera ni capturas de sistemas de la empresa. Confirmar antes de publicar.
 
-- `index.html`: textos, secciones, proyectos y enlaces. Busca los comentarios para agregar una foto propia y los enlaces reales de redes sociales. El monograma es intencionalmente provisional; para agregar la foto sustituye el elemento `.monogram` por la etiqueta `img` indicada en el comentario y elimina `aria-hidden` del contenedor.
-- `css/styles.css`: colores, tipografía, layout y responsive. Las variables al inicio controlan los dos temas.
-- `js/main.js`: menú móvil, tema persistente y año del footer.
-- `assets/`: favicon y futuras fotografías o capturas de proyectos.
+## Recursos pendientes
+Guardar imágenes optimizadas en assets/images/; sustituir los marcadores gráficos actuales por imágenes con alt descriptivo cuando estén disponibles.
+- profile.webp: retrato principal vertical 4:5, mínimo 1200x1500.
+- avatar.webp: retrato cuadrado 800x800 para links.html (puede derivarse del retrato).
+- ai-cover.webp, ai-detail.webp, ai-workflow.webp: capturas de escritorio 16:9 sin datos privados ni credenciales.
+- oblivraeth-cover.webp, oblivraeth-combat.webp, oblivraeth-world.webp: captura de escenario, combate y exploración, 16:9.
+- coffee-cover.webp, coffee-detail.webp, coffee-flow.webp: pantallas móviles, flujo principal y detalle, en resolución nativa.
+- setup.webp, making.webp, mechatronics.webp, volleyball.webp: fotografías propias opcionales para una futura sección personal.
+- content-01.webp, content-02.webp, content-03.webp: miniaturas de videos 16:9 con enlaces respectivos.
+- og-cover.webp: portada social 1200x630 (se puede componer a partir del retrato).
+- CV público depurado, sin teléfono/datos que no se deseen publicar, si se quiere habilitar descarga.
+- Enlaces pendientes: Instagram, TikTok, YouTube, correo profesional público y URLs de proyectos que puedan compartirse.
 
-El perfil de GitHub se incluyó según el nombre de usuario conocido; verifica el destino y los textos antes de publicar. No se incluyeron redes no confirmadas, correo personal ni datos confidenciales.
+Las ilustraciones actuales son marcadores visuales, no capturas reales. No se enlazan imágenes que aún no existen.
 
-## Publicar en GitHub Pages
-
-Después de integrar el pull request, abre Settings > Pages y configura Deploy from a branch, `master` / `(root)`. El sitio estará disponible en https://davidgm45.github.io/WebsitePersonal/ cuando termine el despliegue. Revisa que el sitio cargue y que los enlaces sean correctos. No se ha publicado todavía.
+## Publicación
+Integrar PR y configurar Settings > Pages > Deploy from a branch > master / (root). URL prevista: https://davidgm45.github.io/WebsitePersonal/. No está publicado por este commit.
