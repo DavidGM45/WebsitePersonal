@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="David García. Desarrollo de software, tecnología, proyectos independientes y contenido sobre el proceso de construir cosas desde cero.">
+  <meta name="theme-color" content="#111210">
+  <title>David García — Construyendo cosas.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inicio">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="#inicio" class="brand" aria-label="David García, inicio">dg<span>.</span></a>
+      <nav id="navigation" aria-label="Navegación principal">
+        <a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#contenido">Contenido</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="theme" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+        <button class="icon-button menu-button" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="inicio" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> DESARROLLADOR · CREADOR · MÉXICO</p>
+        <h1 id="hero-title">Hola, soy<br>David García<span class="accent">.</span></h1>
+        <p class="hero-lead">Construyo software, exploro ideas y comparto el proceso de convertirlas en algo real.</p>
+        <p class="hero-note">Ingeniería, tecnología y proyectos propios. Siempre aprendiendo, siempre construyendo.</p>
+        <div class="actions"><a class="button primary" href="#proyectos">Explora mis proyectos <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/DavidGM45" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- Sustituye el monograma por <img class="portrait" src="assets/profile.jpg" alt="David García"> y quita aria-hidden de este contenedor cuando agregues tu fotografía. -->
+        <div class="art-top"><span>DG / 001</span><span>PERSONAL INDEX</span></div>
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-orbit orbit-three"></div>
+        <div class="monogram">dg<span>.</span></div>
+        <div class="art-bottom"><span>TIJUANA, MX</span><span>BUILD IN PROGRESS <i></i></span></div>
+      </div>
+    </section>
+    <div class="ticker" aria-label="Áreas de interés"><span>SOFTWARE DEVELOPMENT</span><i></i><span>ARTIFICIAL INTELLIGENCE</span><i></i><span>GAME DEVELOPMENT</span><i></i><span>BUILDING IN PUBLIC</span></div>
+    <section class="section about" id="sobre-mi">
+      <div class="section-label"><span>01 /</span> SOBRE MÍ</div>
+      <div class="section-content"><h2>Curiosidad por crear.<br><span class="muted">Ganas de ir más allá.</span></h2><p>Soy estudiante de Ingeniería Mecatrónica Industrial en la IBERO Tijuana y desarrollador de software. Me interesa entender cómo funcionan las cosas, mejorar procesos y construir soluciones que tengan un propósito.</p><p>Además de mi trabajo en desarrollo, dedico tiempo a mis propios proyectos: desde herramientas de inteligencia artificial hasta videojuegos y aplicaciones. Este espacio es una forma de compartir lo que hago y lo que voy aprendiendo en el camino.</p><div class="tags" aria-label="Tecnologías"><span>C# / .NET</span><span>React / Next.js</span><span>SQL Server</span><span>Python</span><span>Unity</span></div></div>
+    </section>
+    <section class="section projects" id="proyectos">
+      <div class="section-label"><span>02 /</span> PROYECTOS</div>
+      <div class="section-content"><h2>Ideas en construcción<span class="accent">.</span></h2><p class="section-intro">Algunos de los proyectos independientes en los que estoy trabajando.</p>
+        <div class="project-grid">
+          <article class="project"><div class="project-visual visual-ai" aria-hidden="true"><svg viewBox="0 0 240 110" fill="none"><rect x="43" y="13" width="154" height="84" rx="9"/><path d="M43 29h154M79 29v68"/><circle cx="54" cy="21" r="2"/><circle cx="62" cy="21" r="2"/><circle cx="70" cy="21" r="2"/><circle cx="138" cy="62" r="17"/><circle cx="138" cy="62" r="24" stroke-dasharray="3 5"/><path d="M94 86h86M53 43h16M53 52h16M53 61h16"/></svg><span>01 — SYSTEMS</span></div><div class="project-body"><div class="project-meta"><span>INTELIGENCIA ARTIFICIAL</span><span class="badge">En desarrollo</span></div><h3>Ecosistema personal de IA</h3><p>Una aplicación de escritorio que conecta agentes de IA, proyectos, información personal y finanzas en un mismo espacio.</p><div class="project-stack">.NET · C# · Azure SQL</div></div></article>
+          <article class="project"><div class="project-visual visual-game" aria-hidden="true"><svg viewBox="0 0 240 110" fill="none"><path d="M30 93h180M42 93V65l25-25 21 21 32-40 35 43 19-23 24 24v28M30 93l29-20 28 13 33-19 30 16 27-9 33 19"/><circle cx="173" cy="25" r="13"/><path d="M109 93V80h9v-9h8v9h9v13"/></svg><span>02 — WORLDS</span></div><div class="project-body"><div class="project-meta"><span>VIDEOJUEGOS</span><span class="badge">En desarrollo</span></div><h3>Oblivraeth</h3><p>Un videojuego 2D de fantasía oscura centrado en combate, exploración y la creación de un mundo propio.</p><div class="project-stack">Unity · C# · Pixel art</div></div></article>
+          <article class="project"><div class="project-visual visual-coffee" aria-hidden="true"><svg viewBox="0 0 240 110" fill="none"><rect x="94" y="8" width="52" height="94" rx="10"/><path d="M110 15h20M109 95h22"/><path d="M107 46h22v13a11 11 0 0 1-22 0V46Zm22 3h5a5 5 0 0 1 0 10h-5M109 39c-5-5 5-7 0-12m9 12c-5-5 5-7 0-12M104 74h32M108 80h24"/></svg><span>03 — PRODUCTS</span></div><div class="project-body"><div class="project-meta"><span>APLICACIONES</span><span class="badge">En desarrollo</span></div><h3>AppCoffee</h3><p>Una aplicación enfocada en mejorar la experiencia digital alrededor del café y sus consumidores.</p><div class="project-stack">.NET · Desarrollo móvil</div></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section content" id="contenido"><div class="section-label"><span>03 /</span> CONTENIDO</div><div class="section-content"><h2>Compartir el proceso<span class="accent">.</span></h2><p>No solo me interesa mostrar los resultados. También quiero documentar lo que hay detrás: ideas, errores, decisiones, aprendizajes y el día a día de construir proyectos desde cero.</p><div class="content-topics"><div><span>01</span><strong>Desarrollo de software</strong><small>Proyectos y tecnología</small></div><div><span>02</span><strong>Construir en público</strong><small>Avances y aprendizajes</small></div><div><span>03</span><strong>Ideas y experiencias</strong><small>Ingeniería y crecimiento personal</small></div></div><!-- Añade aquí tus enlaces reales a YouTube, Instagram y TikTok cuando estén confirmados. --></div></section>
+    <section class="contact" id="contacto"><div><p class="eyebrow">04 / CONECTEMOS</p><h2>Lo siguiente está<br>por construirse<span class="accent">.</span></h2><p>Encuentra más sobre mi trabajo y lo que estoy creando.</p></div><a class="button primary" href="https://github.com/DavidGM45" target="_blank" rel="noopener noreferrer">Mi perfil de GitHub <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="#inicio" aria-label="Volver al inicio">dg<span>.</span></a><p>© <span id="year">2026</span> David García</p><a href="#inicio" class="back-top">Volver arriba ↑</a></footer>
+</body>
+</html>
