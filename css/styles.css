@@ -51,14 +51,14 @@
 .editorial-hero .hero-copy>:nth-child(2){animation-delay:.07s}.editorial-hero .hero-copy>:nth-child(3){animation-delay:.14s}.editorial-hero .hero-copy>:nth-child(4){animation-delay:.21s}.editorial-hero .hero-copy>:nth-child(5){animation-delay:.28s}.editorial-hero .hero-copy>:nth-child(6){animation-delay:.35s}
 .hero-portrait{animation:portrait-in .85s cubic-bezier(.2,.7,.3,1) both .1s}
 .hero-copy .dot{animation:soft-pulse 2.6s ease-in-out infinite}
-.reveal-now{animation:rise-in .65s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--reveal-delay,0ms)}
+.reveal-now{animation:rise-in .65s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:var(--reveal-delay,0ms)}
 .enhanced .job:not([hidden]){animation:tab-in .3s ease-out}
 .work-card,.lab-card,.upcoming{transition:border-color .25s ease,box-shadow .25s ease}
 .work-card:hover,.lab-card:hover,.upcoming:hover{border-color:color-mix(in srgb,var(--accent) 65%,var(--line));box-shadow:0 12px 30px #0002}
 .work-cover img,.lab-card .media img,.life-grid .media img{transition:transform .5s cubic-bezier(.2,.7,.3,1)}
 @media(hover:hover){.work-cover:hover img,.lab-card .media:hover img,.life-grid .media:hover img{transform:scale(1.035)}}
 .work-details[open] .work-gallery,.certs[open] ul{animation:tab-in .3s ease-out}
-.links-page .link-tile{animation:rise-in .55s ease-out both}
+.links-page .link-tile{animation:rise-in .55s ease-out backwards}
 .links-page .link-tile:nth-child(2){animation-delay:.05s}.links-page .link-tile:nth-child(3){animation-delay:.1s}.links-page .link-tile:nth-child(4){animation-delay:.15s}.links-page .link-tile:nth-child(5){animation-delay:.2s}.links-page .link-tile:nth-child(6){animation-delay:.25s}
 @media(max-width:700px){.portrait-stage{aspect-ratio:3/4}.hero-socials{gap:12px 16px}.links-page{padding:38px 0 45px}.link-tile{padding:13px 14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
