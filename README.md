@@ -16,3 +16,6 @@ Iconos SVG monocromáticos incluidos directamente en HTML; animaciones CSS e Int
 
 ## v0.3.3 — Motion & VFX
 Revelado lateral por sección, scrollbar nativo menta (apariencia según navegador), brillo sutil en acentos y tarjetas, sin cambios al encabezado. Se sustituye el segundo setup por Inters: colocar el archivo optimizado inters.webp en assets/images/ y subirlo a la rama. El enlace de la tarjeta lleva a la sección del vlog de ITESO existente. No se añadió otro video sin archivo o URL específicos.
+
+## v0.3.4 — Interaction polish
+Scroll reveal waits until elements reach 88% of viewport height (scroll/resize rAF, no IntersectionObserver race); left/right translation is independent from card hover. One-shot typing for David García. Grey-blue raised card surfaces replace image zoom and colored hover borders. Expanded contact copy. All LinkedIn anchors use the exact profile path from the supplied CV; unauthenticated public access is controlled by LinkedIn and was not independently confirmed. CSS and JS references cache-busted to v034.

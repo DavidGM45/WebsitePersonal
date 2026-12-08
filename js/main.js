@@ -35,43 +35,93 @@ if(carousel){const slides=[...carousel.querySelectorAll('.slide')],controls=caro
 
 document.querySelectorAll('#year').forEach(el=>el.textContent=new Date().getFullYear());
 
-// Scroll reveal: directional motion without hiding content before JS runs.
+// v0.3.4 — Scroll reveal and one-shot typing.
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-if ('IntersectionObserver' in window && !motionQuery.matches) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      if (!motionQuery.matches) entry.target.classList.add('reveal-directional');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.05, rootMargin: '0px 0px -12px 0px' });
-  const groups = [
-    ['.section-head', 'left', 0],
-    ['.about-copy', 'left', 40],
-    ['.stack-block', 'right', 100],
-    ['.experience-layout .tab-list', 'left', 30],
-    ['.experience-layout .tab-panels', 'right', 70],
-    ['.work-card', 'alternate', 45],
-    ['.upcoming', 'left', 35],
-    ['.lab-card', 'alternate', 40],
-    ['.creator-layout .video-card', 'left', 35],
-    ['.creator-copy', 'right', 85],
-    ['.life-grid .media', 'alternate', 40],
-    ['.contact', 'left', 0]
-  ];
-  groups.forEach(([selector, direction, step]) => {
-    document.querySelectorAll(selector).forEach((el, i) => {
-      if (el.getBoundingClientRect().top < window.innerHeight - 12) return;
-      const side = direction === 'alternate' ? (i % 2 ? 'right' : 'left') : direction;
-      el.dataset.revealDirection = side;
-      el.style.setProperty('--reveal-delay', Math.min(i * step, 130) + 'ms');
-      observer.observe(el);
-    });
-  });
-  motionQuery.addEventListener('change', event => {
-    if (event.matches) observer.disconnect();
+const revealGroups = [
+  ['.section-head', 'left'],
+  ['.about-copy', 'left'],
+  ['.stack-block', 'right'],
+  ['.experience-layout .tab-list', 'left'],
+  ['.experience-layout .tab-panels', 'right'],
+  ['.work-card', 'alternate'],
+  ['.upcoming', 'left'],
+  ['.lab-card', 'alternate'],
+  ['.creator-layout .video-card', 'left'],
+  ['.creator-copy', 'right'],
+  ['.life-grid .media', 'alternate'],
+  ['.contact > h2, .contact-intro', 'left'],
+  ['.contact-note, .contact-socials, .contact > .button', 'right']
+];
+const revealItems = [];
+let revealFrame = 0;
+function reveal(el) {
+  if (el.classList.contains('reveal-pending')) {
+    el.classList.remove('reveal-pending');
+    el.classList.add('reveal-visible');
+  }
+}
+function checkReveal() {
+  revealFrame = 0;
+  const limit = window.innerHeight * 0.88;
+  revealItems.forEach(el => {
+    if (!el.classList.contains('reveal-pending')) return;
+    const rect = el.getBoundingClientRect();
+    if (motionQuery.matches || rect.top < limit || el.contains(document.activeElement)) reveal(el);
   });
 }
+function queueReveal() {
+  if (!revealFrame) revealFrame = requestAnimationFrame(checkReveal);
+}
+if (!motionQuery.matches) {
+  revealGroups.forEach(([selector, direction]) => {
+    document.querySelectorAll(selector).forEach((el, i) => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.82) return;
+      el.dataset.revealDirection = direction === 'alternate' ? (i % 2 ? 'right' : 'left') : direction;
+      el.style.setProperty('--reveal-delay', (i % 3) * 65 + 'ms');
+      el.classList.add('reveal-pending');
+      revealItems.push(el);
+    });
+  });
+  window.addEventListener('scroll', queueReveal, { passive: true });
+  window.addEventListener('resize', queueReveal);
+  window.addEventListener('pageshow', queueReveal);
+  window.addEventListener('load', queueReveal);
+  document.addEventListener('focusin', queueReveal);
+  document.addEventListener('toggle', queueReveal, true);
+  requestAnimationFrame(() => requestAnimationFrame(checkReveal));
+}
+const nameHeading = document.querySelector('[data-type-name]');
+let typingTimer = 0;
+function finishTyping() {
+  clearTimeout(typingTimer);
+  if (!nameHeading) return;
+  nameHeading.classList.remove('is-typing');
+  nameHeading.querySelector('.name-typed').hidden = true;
+}
+if (nameHeading && !motionQuery.matches) {
+  const display = nameHeading.querySelector('.name-typed');
+  const letters = display.querySelector('.typed-letters');
+  const dot = display.querySelector('.typed-dot');
+  const characters = Array.from(nameHeading.getAttribute('aria-label'));
+  let i = 0;
+  nameHeading.classList.add('is-typing');
+  display.hidden = false;
+  function typeNext() {
+    if (motionQuery.matches) { finishTyping(); return; }
+    const char = characters[i++];
+    if (char === '.') dot.textContent = char;
+    else if (char) letters.textContent += char;
+    if (i < characters.length) typingTimer = setTimeout(typeNext, 83);
+    else typingTimer = setTimeout(finishTyping, 380);
+  }
+  typingTimer = setTimeout(typeNext, 280);
+}
+motionQuery.addEventListener('change', event => {
+  if (event.matches) {
+    revealItems.forEach(reveal);
+    finishTyping();
+  }
+});
 const progress = document.querySelector('.reading-progress span');
 if (progress) {
   let progressPending = false;

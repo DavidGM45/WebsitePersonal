@@ -101,3 +101,52 @@ html{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-track
 @media(min-width:851px){.lab-card .media{aspect-ratio:auto;height:clamp(215px,25vw,325px)}}
 @media(max-width:700px){.reveal-directional{--reveal-distance:18px}}
 @media(prefers-reduced-motion:reduce){.reveal-directional{animation:none!important;opacity:1;transform:none}}
+
+/* v0.3.4 — coherent surface hover, directional reveal, one-shot typing */
+:root{--hover-surface:#263347;--hover-shadow:0 15px 32px rgba(0,0,0,.25);--hover-link:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+:root[data-theme=light]{--hover-surface:#dce4ee;--hover-shadow:0 12px 28px rgba(29,48,71,.12)}
+/* Translate is independent of transform, so reveal and hover never compete. */
+[data-reveal-direction]{--reveal-offset:-68px;opacity:1;translate:0 0;transition:opacity .85s cubic-bezier(.22,.75,.24,1),translate .85s cubic-bezier(.22,.75,.24,1),transform .25s ease,background-color .25s ease,box-shadow .25s ease,border-color .25s ease}
+[data-reveal-direction=right]{--reveal-offset:68px}
+.reveal-pending{opacity:0;translate:var(--reveal-offset) 0;transition:none!important}
+.reveal-visible{transition-delay:var(--reveal-delay,0ms),var(--reveal-delay,0ms),0ms,0ms,0ms,0ms}
+.reveal-pending:focus-within{opacity:1;translate:0 0}
+@media(max-width:700px){[data-reveal-direction]{--reveal-offset:-30px}[data-reveal-direction=right]{--reveal-offset:30px}}
+/* Reserve the full name's natural width and line breaks during typing. */
+#intro-title{display:grid;position:relative}
+#intro-title .name-static,#intro-title .name-typed{grid-area:1/1;color:var(--text);font:inherit;text-shadow:none;letter-spacing:inherit}
+#intro-title .name-dot{color:var(--accent);font:inherit;text-shadow:0 0 14px var(--vfx-soft)}
+#intro-title.is-typing .name-static{visibility:hidden}
+#intro-title .typing-caret{display:inline-block;width:3px;height:.78em;margin-left:5px;vertical-align:-.03em;background:var(--accent);box-shadow:0 0 12px var(--vfx-soft);animation:caret-blink .72s step-end infinite}
+@keyframes caret-blink{0%,100%{opacity:1}50%{opacity:.15}}
+/* All image cards move as a whole. The hero portrait is deliberately unchanged. */
+.work-card,.lab-card,.video-card,.upcoming,.link-tile,.life-grid .media,.work-gallery figure{transition:transform .25s ease,background-color .25s ease,box-shadow .25s ease,border-color .25s ease,opacity .85s cubic-bezier(.22,.75,.24,1),translate .85s cubic-bezier(.22,.75,.24,1)}
+.work-card.reveal-visible,.lab-card.reveal-visible,.video-card.reveal-visible,.upcoming.reveal-visible,.life-grid .media.reveal-visible{transition-delay:0ms,0ms,0ms,0ms,var(--reveal-delay,0ms),var(--reveal-delay,0ms)}
+.work-gallery figure{border-radius:7px;padding:5px;margin:-5px}
+@media(hover:hover){
+  .work-cover:hover img,.lab-card .media:hover img,.life-grid .media:hover img,.work-gallery figure:hover img{transform:none!important}
+  .work-card:hover,.lab-card:hover,.video-card:hover,.upcoming:hover,.link-tile:hover{transform:translateY(-7px);background-color:var(--hover-surface);border-color:var(--line);box-shadow:var(--hover-shadow)}
+  .life-grid .media:hover,.work-gallery figure:hover{transform:translateY(-7px);background-color:var(--hover-surface);box-shadow:var(--hover-shadow)}
+  .experience-layout .tab-list button:hover{background-color:var(--hover-surface);transform:translateY(-2px);color:var(--accent)}
+}
+.work-card:focus-within,.lab-card:focus-within,.video-card:focus-within,.upcoming:focus-within,.link-tile:focus-visible{background-color:var(--hover-surface)}
+/* Link hover vocabulary: mint text, grey surface, subtle lift. */
+.hero-socials,.contact-socials{gap:7px 10px}
+.hero-socials a,.contact-socials a,.creator-links a,.video-external,.text-link,.bio-link{border-radius:6px;transition:color .2s,background-color .2s,transform .2s,text-shadow .2s}
+.hero-socials a,.contact-socials a,.creator-links a,.video-external{padding:6px 9px}
+.creator-links a{width:fit-content}
+.text-link,.bio-link{padding:3px 7px}
+.header nav a{border-radius:5px;transition:background-color .2s,color .2s}
+@media(hover:hover){
+  .hero-socials a:hover,.contact-socials a:hover,.creator-links a:hover,.video-external:hover,.text-link:hover,.bio-link:hover{color:var(--accent);background-color:var(--hover-link);transform:translateY(-3px);text-shadow:0 0 9px var(--vfx-soft);text-decoration:none}
+  .header nav a:hover{color:var(--accent);background-color:var(--hover-link)}
+  .link-tile:hover .link-label strong{color:var(--accent)}
+  .link-tile:hover .link-icon{background:var(--hover-link)}
+  .work-details summary:hover{color:var(--accent);background-color:var(--hover-link)}
+}
+.work-details summary{border-radius:5px;padding:6px 8px;margin:-6px -8px;transition:background-color .2s,color .2s}
+.contact{max-width:680px}
+.contact-intro,.contact-note{font-size:16px;line-height:1.8;color:var(--muted);max-width:580px;margin:0 auto 15px}
+.contact-note{font-size:14px;margin-bottom:22px}
+.contact-socials{margin-bottom:24px}
+@media(prefers-reduced-motion:reduce){[data-reveal-direction],.reveal-pending,.reveal-visible{opacity:1!important;translate:none!important;transition:none!important}.typing-caret{display:none}.work-card:hover,.lab-card:hover,.video-card:hover,.upcoming:hover,.link-tile:hover,.life-grid .media:hover,.work-gallery figure:hover{transform:none}}
