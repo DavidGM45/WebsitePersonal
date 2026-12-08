@@ -90,37 +90,8 @@ if (!motionQuery.matches) {
   document.addEventListener('toggle', queueReveal, true);
   requestAnimationFrame(() => requestAnimationFrame(checkReveal));
 }
-const nameHeading = document.querySelector('[data-type-name]');
-let typingTimer = 0;
-function finishTyping() {
-  clearTimeout(typingTimer);
-  if (!nameHeading) return;
-  nameHeading.classList.remove('is-typing');
-  nameHeading.querySelector('.name-typed').hidden = true;
-}
-if (nameHeading && !motionQuery.matches) {
-  const display = nameHeading.querySelector('.name-typed');
-  const letters = display.querySelector('.typed-letters');
-  const dot = display.querySelector('.typed-dot');
-  const characters = Array.from(nameHeading.getAttribute('aria-label'));
-  let i = 0;
-  nameHeading.classList.add('is-typing');
-  display.hidden = false;
-  function typeNext() {
-    if (motionQuery.matches) { finishTyping(); return; }
-    const char = characters[i++];
-    if (char === '.') dot.textContent = char;
-    else if (char) letters.textContent += char;
-    if (i < characters.length) typingTimer = setTimeout(typeNext, 83);
-    else typingTimer = setTimeout(finishTyping, 380);
-  }
-  typingTimer = setTimeout(typeNext, 280);
-}
 motionQuery.addEventListener('change', event => {
-  if (event.matches) {
-    revealItems.forEach(reveal);
-    finishTyping();
-  }
+  if (event.matches) revealItems.forEach(reveal);
 });
 const progress = document.querySelector('.reading-progress span');
 if (progress) {

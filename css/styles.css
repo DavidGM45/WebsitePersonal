@@ -112,13 +112,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-track
 .reveal-visible{transition-delay:var(--reveal-delay,0ms),var(--reveal-delay,0ms),0ms,0ms,0ms,0ms}
 .reveal-pending:focus-within{opacity:1;translate:0 0}
 @media(max-width:700px){[data-reveal-direction]{--reveal-offset:-30px}[data-reveal-direction=right]{--reveal-offset:30px}}
-/* Reserve the full name's natural width and line breaks during typing. */
-#intro-title{display:grid;position:relative}
-#intro-title .name-static,#intro-title .name-typed{grid-area:1/1;color:var(--text);font:inherit;text-shadow:none;letter-spacing:inherit}
-#intro-title .name-dot{color:var(--accent);font:inherit;text-shadow:0 0 14px var(--vfx-soft)}
-#intro-title.is-typing .name-static{visibility:hidden}
-#intro-title .typing-caret{display:inline-block;width:3px;height:.78em;margin-left:5px;vertical-align:-.03em;background:var(--accent);box-shadow:0 0 12px var(--vfx-soft);animation:caret-blink .72s step-end infinite}
-@keyframes caret-blink{0%,100%{opacity:1}50%{opacity:.15}}
 /* All image cards move as a whole. The hero portrait is deliberately unchanged. */
 .work-card,.lab-card,.video-card,.upcoming,.link-tile,.life-grid .media,.work-gallery figure{transition:transform .25s ease,background-color .25s ease,box-shadow .25s ease,border-color .25s ease,opacity .85s cubic-bezier(.22,.75,.24,1),translate .85s cubic-bezier(.22,.75,.24,1)}
 .work-card.reveal-visible,.lab-card.reveal-visible,.video-card.reveal-visible,.upcoming.reveal-visible,.life-grid .media.reveal-visible{transition-delay:0ms,0ms,0ms,0ms,var(--reveal-delay,0ms),var(--reveal-delay,0ms)}
@@ -150,3 +143,52 @@ html{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-track
 .contact-note{font-size:14px;margin-bottom:22px}
 .contact-socials{margin-bottom:24px}
 @media(prefers-reduced-motion:reduce){[data-reveal-direction],.reveal-pending,.reveal-visible{opacity:1!important;translate:none!important;transition:none!important}.typing-caret{display:none}.work-card:hover,.lab-card:hover,.video-card:hover,.upcoming:hover,.link-tile:hover,.life-grid .media:hover,.work-gallery figure:hover{transform:none}}
+
+/* v0.3.5 — refined motion, square portrait, text-only links */
+:root{--hover-duration:300ms;--hover-ease:cubic-bezier(.22,.61,.36,1)}
+/* Keep image size, rounded border and the existing portrait glow. */
+.hero-portrait .portrait-stage{aspect-ratio:1/1}
+.hero-portrait .portrait-stage .optional-image{object-fit:cover;object-position:50% 40%}
+/* One-shot typing rendered by CSS, not dependent on script initialization.
+   Each letter keeps its natural width so the heading never jumps. */
+#intro-title{display:block;position:relative;animation:none}
+#intro-title .type-name,#intro-title .type-word,#intro-title .type-letter{font:inherit;letter-spacing:inherit;color:var(--text);text-shadow:none}
+#intro-title .type-word{display:inline-block;white-space:nowrap}
+#intro-title .type-letter{position:relative;animation:name-letter 1ms step-end calc(420ms + var(--letter) * 125ms) both}
+#intro-title .type-letter.name-dot{color:var(--accent);text-shadow:0 0 14px var(--vfx-soft)}
+#intro-title .type-letter::after{content:"";position:absolute;top:.14em;bottom:.1em;right:-3px;width:2px;background:var(--accent);box-shadow:0 0 9px var(--accent);opacity:0;pointer-events:none;animation:name-cursor 125ms step-end calc(421ms + var(--letter) * 125ms) both}
+#intro-title .type-last::after{animation-duration:550ms}
+@keyframes name-letter{from{opacity:0}to{opacity:1}}
+@keyframes name-cursor{0%{opacity:1}100%{opacity:0}}
+/* A smooth transition in both directions. Keep scroll reveal on translate/opacity
+   and hover on transform; do not assign hover-only transition properties. */
+.work-card,.lab-card,.video-card,.upcoming,.link-tile,.life-grid .media,.work-gallery figure{
+  transform:translateY(0);
+  transition:transform var(--hover-duration) var(--hover-ease),background-color var(--hover-duration) var(--hover-ease),box-shadow var(--hover-duration) var(--hover-ease),border-color var(--hover-duration) var(--hover-ease),opacity .85s cubic-bezier(.22,.75,.24,1),translate .85s cubic-bezier(.22,.75,.24,1);
+}
+@media(hover:hover){
+  .work-card:hover,.lab-card:hover,.video-card:hover,.upcoming:hover,.link-tile:hover,.life-grid .media:hover,.work-gallery figure:hover{transform:translateY(-7px)}
+}
+/* Links in text rows are just text and icons, never filled hover tiles.
+   Actual buttons, project cards and the dedicated link tiles keep their surfaces. */
+.hero-socials a,.contact-socials a,.creator-links a,.video-external,.text-link,.bio-link,.header nav a,.work-details summary{
+  background:transparent;border-radius:0;
+  transition:color var(--hover-duration) ease,transform var(--hover-duration) var(--hover-ease),text-shadow var(--hover-duration) ease;
+}
+.hero-socials a,.contact-socials a,.creator-links a,.video-external{padding:4px 0}
+.text-link,.bio-link{padding:0}
+.hero-socials,.contact-socials{gap:10px 20px}
+.work-details summary{padding:0;margin:0}
+.hero-socials a .brand-icon,.contact-socials a .brand-icon,.creator-links a .brand-icon,.video-external .brand-icon{transition:filter var(--hover-duration) ease,color var(--hover-duration) ease}
+@media(hover:hover){
+  .hero-socials a:hover,.contact-socials a:hover,.creator-links a:hover,.video-external:hover,.text-link:hover,.bio-link:hover,.header nav a:hover,.work-details summary:hover{
+    background:transparent;color:var(--accent);transform:translateY(-2px);text-shadow:0 0 10px var(--vfx-soft);text-decoration:none;
+  }
+  .hero-socials a:hover .brand-icon,.contact-socials a:hover .brand-icon,.creator-links a:hover .brand-icon,.video-external:hover .brand-icon{filter:drop-shadow(0 0 6px var(--accent))}
+}
+.centered-footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:42px 0 35px;border-top:0}
+.centered-footer p{margin:0;line-height:1.7;color:var(--muted)}
+.centered-footer .footer-author{color:var(--text)}
+.centered-footer .footer-back{margin-top:11px;font-size:11px}
+@media(max-width:700px){.hero-portrait .portrait-stage{aspect-ratio:1/1}.centered-footer{padding:30px 0}.hero-socials,.contact-socials{gap:9px 15px}}
+@media(prefers-reduced-motion:reduce){#intro-title .type-letter{animation:none!important;opacity:1}#intro-title .type-letter::after{display:none}.work-card:hover,.lab-card:hover,.video-card:hover,.upcoming:hover,.link-tile:hover,.life-grid .media:hover,.work-gallery figure:hover{transform:none}.hero-socials a:hover,.contact-socials a:hover,.creator-links a:hover,.video-external:hover,.text-link:hover,.bio-link:hover,.header nav a:hover,.work-details summary:hover{transform:none}}

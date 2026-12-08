@@ -19,3 +19,6 @@ Revelado lateral por sección, scrollbar nativo menta (apariencia según navegad
 
 ## v0.3.4 — Interaction polish
 Scroll reveal waits until elements reach 88% of viewport height (scroll/resize rAF, no IntersectionObserver race); left/right translation is independent from card hover. One-shot typing for David García. Grey-blue raised card surfaces replace image zoom and colored hover borders. Expanded contact copy. All LinkedIn anchors use the exact profile path from the supplied CV; unauthenticated public access is controlled by LinkedIn and was not independently confirmed. CSS and JS references cache-busted to v034.
+
+## v0.3.5 — Fine motion
+Portrait cropped to a square via CSS, centered footer, 300 ms lift transitions, text-only link hover and one-shot CSS typing (individual characters, independent of JS). Reduced-motion preference still disables motion. Cache keys updated to v035.
