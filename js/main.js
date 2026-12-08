@@ -34,3 +34,41 @@ const carousel=document.querySelector('[data-carousel]');
 if(carousel){const slides=[...carousel.querySelectorAll('.slide')],controls=carousel.querySelector('.carousel-controls'),dots=carousel.querySelector('.carousel-dots'),status=carousel.querySelector('[data-slide-status]');let index=0;const buttons=slides.map((slide,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ver '+slide.querySelector('h3').textContent);b.addEventListener('click',()=>show(i));dots.append(b);return b});function show(i){index=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.hidden=j!==index);buttons.forEach((b,j)=>{if(j===index)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});status.textContent='Proyecto '+(index+1)+' de '+slides.length+': '+slides[index].querySelector('h3').textContent}carousel.querySelector('.previous').addEventListener('click',()=>show(index-1));carousel.querySelector('.next').addEventListener('click',()=>show(index+1));controls.hidden=false;function fromHash(){const i=slides.findIndex(s=>'#'+s.id===location.hash);if(i>=0)show(i);return i}if(fromHash()<0)show(0);window.addEventListener('hashchange',fromHash);document.querySelectorAll('.project-jump').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(Number(a.dataset.slide));carousel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}))}
 
 document.querySelectorAll('#year').forEach(el=>el.textContent=new Date().getFullYear());
+
+// Motion is progressive enhancement: no content is hidden waiting for an observer.
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+if ('IntersectionObserver' in window && !motionQuery.matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      if (!motionQuery.matches) entry.target.classList.add('reveal-now');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -8px 0px' });
+  const animated = document.querySelectorAll('.section-head, .compact-about, .experience-layout, .work-card, .upcoming, .lab-card, .creator-layout, .life-grid .media, .contact');
+  animated.forEach(el => {
+    // Avoid animating content that is already visible on initial load.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    const siblings = Array.from(el.parentElement.children).filter(sibling => sibling.className === el.className);
+    const delay = Math.max(0, siblings.indexOf(el));
+    el.style.setProperty('--reveal-delay', Math.min(delay * 65, 195) + 'ms');
+    observer.observe(el);
+  });
+}
+const progress = document.querySelector('.reading-progress span');
+if (progress) {
+  let progressPending = false;
+  const updateProgress = () => {
+    const distance = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = distance > 0 ? Math.max(0, Math.min(1, window.scrollY / distance)) : 0;
+    progress.style.transform = 'scaleX(' + ratio + ')';
+    progressPending = false;
+  };
+  const queueProgress = () => {
+    if (!progressPending) { progressPending = true; requestAnimationFrame(updateProgress); }
+  };
+  window.addEventListener('scroll', queueProgress, { passive: true });
+  window.addEventListener('resize', queueProgress);
+  document.addEventListener('toggle', queueProgress, true);
+  updateProgress();
+}

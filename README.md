@@ -9,3 +9,7 @@ No publicar la captura original de finanzas porque contiene saldos y compromisos
 GitHub, LinkedIn, Instagram, TikTok y YouTube. Los últimos tres corresponden a las URLs proporcionadas por David. Confirmar LinkedIn antes de publicar.
 ## Despliegue
 Después de revisar el sitio con las imágenes, integrar el PR #1 a master y configurar GitHub Pages (master / root).
+
+## v0.3.2 — Video, iconografía y movimiento
+El video utiliza un iframe oficial de YouTube (modo de privacidad mejorada) y un enlace alternativo. Para probar la reproducción, usar Live Server o python -m http.server 8000 y abrir http://localhost:8000; file:// puede impedir que YouTube reciba la referencia de origen. YouTube controla la disponibilidad del video y los permisos de inserción.
+Iconos SVG monocromáticos incluidos directamente en HTML; animaciones CSS e IntersectionObserver con prefers-reduced-motion. El nuevo retrato debe reemplazar assets/images/profile.webp con el archivo proporcionado de 1536 × 2048, sin reescalar. No cambiar el nombre.
