@@ -13,3 +13,6 @@ Después de revisar el sitio con las imágenes, integrar el PR #1 a master y con
 ## v0.3.2 — Video, iconografía y movimiento
 El video utiliza un iframe oficial de YouTube (modo de privacidad mejorada) y un enlace alternativo. Para probar la reproducción, usar Live Server o python -m http.server 8000 y abrir http://localhost:8000; file:// puede impedir que YouTube reciba la referencia de origen. YouTube controla la disponibilidad del video y los permisos de inserción.
 Iconos SVG monocromáticos incluidos directamente en HTML; animaciones CSS e IntersectionObserver con prefers-reduced-motion. El nuevo retrato debe reemplazar assets/images/profile.webp con el archivo proporcionado de 1536 × 2048, sin reescalar. No cambiar el nombre.
+
+## v0.3.3 — Motion & VFX
+Revelado lateral por sección, scrollbar nativo menta (apariencia según navegador), brillo sutil en acentos y tarjetas, sin cambios al encabezado. Se sustituye el segundo setup por Inters: colocar el archivo optimizado inters.webp en assets/images/ y subirlo a la rama. El enlace de la tarjeta lleva a la sección del vlog de ITESO existente. No se añadió otro video sin archivo o URL específicos.

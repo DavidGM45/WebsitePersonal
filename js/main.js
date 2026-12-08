@@ -35,24 +35,41 @@ if(carousel){const slides=[...carousel.querySelectorAll('.slide')],controls=caro
 
 document.querySelectorAll('#year').forEach(el=>el.textContent=new Date().getFullYear());
 
-// Motion is progressive enhancement: no content is hidden waiting for an observer.
+// Scroll reveal: directional motion without hiding content before JS runs.
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 if ('IntersectionObserver' in window && !motionQuery.matches) {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      if (!motionQuery.matches) entry.target.classList.add('reveal-now');
+      if (!motionQuery.matches) entry.target.classList.add('reveal-directional');
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -8px 0px' });
-  const animated = document.querySelectorAll('.section-head, .compact-about, .experience-layout, .work-card, .upcoming, .lab-card, .creator-layout, .life-grid .media, .contact');
-  animated.forEach(el => {
-    // Avoid animating content that is already visible on initial load.
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    const siblings = Array.from(el.parentElement.children).filter(sibling => sibling.className === el.className);
-    const delay = Math.max(0, siblings.indexOf(el));
-    el.style.setProperty('--reveal-delay', Math.min(delay * 65, 195) + 'ms');
-    observer.observe(el);
+  }, { threshold: 0.05, rootMargin: '0px 0px -12px 0px' });
+  const groups = [
+    ['.section-head', 'left', 0],
+    ['.about-copy', 'left', 40],
+    ['.stack-block', 'right', 100],
+    ['.experience-layout .tab-list', 'left', 30],
+    ['.experience-layout .tab-panels', 'right', 70],
+    ['.work-card', 'alternate', 45],
+    ['.upcoming', 'left', 35],
+    ['.lab-card', 'alternate', 40],
+    ['.creator-layout .video-card', 'left', 35],
+    ['.creator-copy', 'right', 85],
+    ['.life-grid .media', 'alternate', 40],
+    ['.contact', 'left', 0]
+  ];
+  groups.forEach(([selector, direction, step]) => {
+    document.querySelectorAll(selector).forEach((el, i) => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 12) return;
+      const side = direction === 'alternate' ? (i % 2 ? 'right' : 'left') : direction;
+      el.dataset.revealDirection = side;
+      el.style.setProperty('--reveal-delay', Math.min(i * step, 130) + 'ms');
+      observer.observe(el);
+    });
+  });
+  motionQuery.addEventListener('change', event => {
+    if (event.matches) observer.disconnect();
   });
 }
 const progress = document.querySelector('.reading-progress span');
