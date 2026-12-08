@@ -154,12 +154,12 @@ html{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-track
 #intro-title{display:block;position:relative;animation:none}
 #intro-title .type-name,#intro-title .type-word,#intro-title .type-letter{font:inherit;letter-spacing:inherit;color:var(--text);text-shadow:none}
 #intro-title .type-word{display:inline-block;white-space:nowrap}
-#intro-title .type-letter{position:relative;animation:name-letter 1ms step-end calc(420ms + var(--letter) * 125ms) both}
+#intro-title .type-letter{position:relative;animation:name-letter 100ms step-end calc(420ms + var(--letter) * 125ms) both}
 #intro-title .type-letter.name-dot{color:var(--accent);text-shadow:0 0 14px var(--vfx-soft)}
 #intro-title .type-letter::after{content:"";position:absolute;top:.14em;bottom:.1em;right:-3px;width:2px;background:var(--accent);box-shadow:0 0 9px var(--accent);opacity:0;pointer-events:none;animation:name-cursor 125ms step-end calc(421ms + var(--letter) * 125ms) both}
 #intro-title .type-last::after{animation-duration:550ms}
-@keyframes name-letter{from{opacity:0}to{opacity:1}}
-@keyframes name-cursor{0%{opacity:1}100%{opacity:0}}
+@keyframes name-letter{0%{opacity:0}1%,100%{opacity:1}}
+@keyframes name-cursor{0%{opacity:1}98%,100%{opacity:0}}
 /* A smooth transition in both directions. Keep scroll reveal on translate/opacity
    and hover on transform; do not assign hover-only transition properties. */
 .work-card,.lab-card,.video-card,.upcoming,.link-tile,.life-grid .media,.work-gallery figure{
