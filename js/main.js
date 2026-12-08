@@ -110,3 +110,21 @@ if (progress) {
   document.addEventListener('toggle', queueProgress, true);
   updateProgress();
 }
+
+// Avoid error 153 in file:// previews; serve via localhost or Pages.
+document.querySelectorAll('iframe[data-youtube-src]').forEach(frame => {
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    frame.src = frame.dataset.youtubeSrc;
+  } else {
+    const note = frame.parentElement.querySelector('.video-local-note');
+    if (note) note.hidden = false;
+  }
+});
+// Optional analytics, activated only when a provider is configured at build time.
+document.querySelectorAll('details[data-project-event]').forEach(details => {
+  details.addEventListener('toggle', () => {
+    if (details.open && typeof window.goatcounter?.count === 'function') {
+      window.goatcounter.count({path:'open-project-' + details.dataset.projectEvent, title:details.dataset.projectEvent, event:true});
+    }
+  });
+});

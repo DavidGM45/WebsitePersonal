@@ -1,24 +1,29 @@
-# WebsitePersonal — v0.3
-Sitio estático HTML, CSS y JS. Abre index.html o links.html. Para servidor local: python -m http.server 8000.
-## Identidad
-Hero editorial con retrato, proyectos destacados en cuadrícula (Environment y Oblivraeth), galerías desplegables, AppCoffee próximamente, experiencia con pestañas horizontales, laboratorio de ingeniería, video de YouTube y archivo personal.
-## Recursos visuales
-Los 14 archivos WebP ya están versionados en assets/images/. Se cargan directamente mediante src en HTML, con carga diferida nativa para imágenes fuera de la vista y marcadores de respaldo si falla un archivo. El retrato principal y el avatar usan carga inmediata. No es necesario volver a extraer el ZIP. El video usa la miniatura de YouTube y enlaza al video original. No requiere descargar el video.
-No publicar la captura original de finanzas porque contiene saldos y compromisos personales. No publicar el CV original. Las fotografías se optimizaron y se seleccionaron para evitar duplicados.
-## Enlaces
-GitHub, LinkedIn, Instagram, TikTok y YouTube. Los últimos tres corresponden a las URLs proporcionadas por David. Confirmar LinkedIn antes de publicar.
-## Despliegue
-Después de revisar el sitio con las imágenes, integrar el PR #1 a master y configurar GitHub Pages (master / root).
+# WebsitePersonal — v0.4.1 (Release Candidate)
+Website personal de David García Mares. HTML, CSS y JavaScript, sin framework ni backend.
 
-## v0.3.2 — Video, iconografía y movimiento
-El video utiliza un iframe oficial de YouTube (modo de privacidad mejorada) y un enlace alternativo. Para probar la reproducción, usar Live Server o python -m http.server 8000 y abrir http://localhost:8000; file:// puede impedir que YouTube reciba la referencia de origen. YouTube controla la disponibilidad del video y los permisos de inserción.
-Iconos SVG monocromáticos incluidos directamente en HTML; animaciones CSS e IntersectionObserver con prefers-reduced-motion. El nuevo retrato debe reemplazar assets/images/profile.webp con el archivo proporcionado de 1536 × 2048, sin reescalar. No cambiar el nombre.
+## Desarrollo local
+Desde la raíz: `python -m http.server 8000` y abrir http://localhost:8000.
+El reproductor de YouTube requiere HTTP/HTTPS y puede estar sujeto a permisos de inserción o restricciones del navegador. El enlace externo permanece disponible. No abrir directamente con file:// para probar reproducción.
 
-## v0.3.3 — Motion & VFX
-Revelado lateral por sección, scrollbar nativo menta (apariencia según navegador), brillo sutil en acentos y tarjetas, sin cambios al encabezado. Se sustituye el segundo setup por Inters: colocar el archivo optimizado inters.webp en assets/images/ y subirlo a la rama. El enlace de la tarjeta lleva a la sección del vlog de ITESO existente. No se añadió otro video sin archivo o URL específicos.
+## Publicación (GitHub Pages)
+1. Integrar PR #1 en master.
+2. Settings → Pages → Build and deployment → Source → GitHub Actions.
+3. Actions → Validate and publish website → Run workflow → master.
+El workflow valida el sitio y publica únicamente dist/ tras pasar las pruebas. Los siguientes pushes a master despliegan automáticamente. No seleccionar Deploy from a branch si se desea la tarjeta social generada y analíticas opcionales.
+URL prevista: https://davidgm45.github.io/WebsitePersonal/
+Enlaces: https://davidgm45.github.io/WebsitePersonal/links.html
 
-## v0.3.4 — Interaction polish
-Scroll reveal waits until elements reach 88% of viewport height (scroll/resize rAF, no IntersectionObserver race); left/right translation is independent from card hover. One-shot typing for David García. Grey-blue raised card surfaces replace image zoom and colored hover borders. Expanded contact copy. All LinkedIn anchors use the exact profile path from the supplied CV; unauthenticated public access is controlled by LinkedIn and was not independently confirmed. CSS and JS references cache-busted to v034.
-
-## v0.3.5 — Fine motion
-Portrait cropped to a square via CSS, centered footer, 300 ms lift transitions, text-only link hover and one-shot CSS typing (individual characters, independent of JS). Reduced-motion preference still disables motion. Cache keys updated to v035.
+## Build y pruebas
+`python -m pip install "Pillow>=11,<13" "playwright>=1.50,<2"`
+`python -m playwright install chromium`
+`python scripts/build_site.py`
+`python scripts/verify_site.py`
+El build usa fuentes DejaVu Sans en /usr/share/fonts/truetype/dejavu (preinstaladas o instaladas en CI de Ubuntu). La web publicada no requiere Python.
+La tarjeta social JPEG (1200 × 630) se genera desde el retrato del repo y se aplica a Open Graph y Twitter Cards en dist/. El HTML fuente usa el retrato como fallback.
+Las pruebas comprueban rutas, anclas, imágenes, datos estructurados, menú móvil, tabs, tema, galerías y enlaces. No prueban reproducción de YouTube ni acceso público a LinkedIn; los servicios externos se bloquean durante las pruebas.
+## SEO
+Canonical, descripción, JSON-LD, sitemap, metadatos sociales. En Search Console crear una propiedad de prefijo de URL para https://davidgm45.github.io/WebsitePersonal/ y enviar sitemap.xml. El robots.txt de este proyecto no controla el dominio github.io completo (solo el propietario del sitio raíz puede publicar robots.txt en la raíz del host).
+## Analíticas opcionales
+No se activa tracking por defecto. Crear una cuenta/sitio en https://www.goatcounter.com/ y agregar la variable de repositorio GOATCOUNTER_CODE (Settings → Secrets and variables → Actions → Variables). Debe contener solo el subdominio asignado. Volver a ejecutar el workflow en master. El build incorpora medición de visitas y clics en redes y actualiza el aviso de privacidad. No se requieren claves en el frontend.
+## Antes de anunciar
+Verificar despliegue exitoso, reproducción del video, perfil público LinkedIn, visual móvil en dispositivos reales, vista previa de compartir y fotos autorizadas. La política de privacidad es informativa y debe revisarse antes de habilitar analíticas.
