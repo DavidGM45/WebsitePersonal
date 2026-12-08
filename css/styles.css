@@ -192,3 +192,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-track
 .centered-footer .footer-back{margin-top:11px;font-size:11px}
 @media(max-width:700px){.hero-portrait .portrait-stage{aspect-ratio:1/1}.centered-footer{padding:30px 0}.hero-socials,.contact-socials{gap:9px 15px}}
 @media(prefers-reduced-motion:reduce){#intro-title .type-letter{animation:none!important;opacity:1}#intro-title .type-letter::after{display:none}.work-card:hover,.lab-card:hover,.video-card:hover,.upcoming:hover,.link-tile:hover,.life-grid .media:hover,.work-gallery figure:hover{transform:none}.hero-socials a:hover,.contact-socials a:hover,.creator-links a:hover,.video-external:hover,.text-link:hover,.bio-link:hover,.header nav a:hover,.work-details summary:hover{transform:none}}
+
+/* v0.4.0 — release baseline */
+.legal-page{max-width:760px;padding:70px 0 60px;color:var(--muted)}.legal-page h1{color:var(--text);font-size:clamp(34px,6vw,58px);margin:0 0 24px}.legal-page h2{font-size:23px;color:var(--text);margin:28px 0 9px}.legal-page p{margin:0 0 15px;line-height:1.8}.legal-page .button{margin-top:14px}.footer-privacy{font-size:11px}.centered-footer .footer-privacy{margin-top:3px}.footer-privacy:hover{text-decoration:underline}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://davidgm45.github.io/WebsitePersonal/sitemap.xml
