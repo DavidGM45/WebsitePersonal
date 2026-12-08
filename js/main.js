@@ -1,7 +1,7 @@
 'use strict';
 const root=document.documentElement, themeButton=document.querySelector('#theme'), themeMeta=document.querySelector('meta[name="theme-color"]');
 let saved;try{saved=localStorage.getItem('dg-theme')}catch(_){}
-function setTheme(theme){root.dataset.theme=theme;if(themeMeta)themeMeta.content=theme==='dark'?'#0e192a':'#f3f5fa';if(themeButton){themeButton.setAttribute('aria-label',theme==='dark'?'Cambiar a tema claro':'Cambiar a tema oscuro');themeButton.querySelector('span').textContent=theme==='dark'?'☼':'☾'}}
+function setTheme(theme){root.dataset.theme=theme;if(themeMeta)themeMeta.content=theme==='dark'?'#111b2b':'#f3f5fa';if(themeButton){themeButton.setAttribute('aria-label',theme==='dark'?'Cambiar a tema claro':'Cambiar a tema oscuro');themeButton.querySelector('span').textContent=theme==='dark'?'☼':'☾'}}
 setTheme(saved==='light'?'light':'dark');themeButton?.addEventListener('click',()=>{const theme=root.dataset.theme==='dark'?'light':'dark';setTheme(theme);try{localStorage.setItem('dg-theme',theme)}catch(_){}});
 const menu=document.querySelector('#menu'),nav=document.querySelector('#navigation');
 function setMenu(open){if(!menu||!nav)return;nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')}
